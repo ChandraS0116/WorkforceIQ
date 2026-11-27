@@ -2,8 +2,11 @@ import axios from 'axios';
 import { useAuthStore } from '../store/useAuthStore';
 
 // Centralized Axios client for API calls
+const rawUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+const baseURL = rawUrl.endsWith('/api/v1') ? rawUrl : `${rawUrl.replace(/\/$/, '')}/api/v1`;
+
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1',
+  baseURL,
   headers: {
     'Content-Type': 'application/json',
   },
